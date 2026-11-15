@@ -5,11 +5,130 @@
     <name>Marijn Haverbeke</name>
     <uri>https://marijnhaverbeke.nl/</uri>
   </author>
-  <updated>2026-10-18T02:18:36.744Z</updated>
+  <updated>2026-11-15T03:59:11.270Z</updated>
   <id>https://prosemirror.net/docs/changelog/changelog.atom</id>
 
   <link rel="self" type="application/atom+xml"
         href="https://prosemirror.net/docs/changelog/changelog.atom"/><entry>
+      <title>prosemirror-inputrules 1.6.0</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-inputrules/v/1.6.0"/>
+      <id>https://www.npmjs.com/package/prosemirror-inputrules/v/1.6.0</id>
+      <updated>2026-11-13T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Use the state's stored marks when appropriate, when checking for code marks on the inserted text.</p>
+<h3>New features</h3>
+<p><code>wrappingInputRule</code> and <code>textblockTypeInputRule</code> now allow passing input rule options.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-example-setup 1.2.4</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-example-setup/v/1.2.4"/>
+      <id>https://www.npmjs.com/package/prosemirror-example-setup/v/1.2.4</id>
+      <updated>2026-11-13T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Make block-level input rules not apply when a code mark is active.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-model 1.25.13</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-model/v/1.25.13"/>
+      <id>https://www.npmjs.com/package/prosemirror-model/v/1.25.13</id>
+      <updated>2026-11-08T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Work around a V8 memory leak issue by making sure substrings of text node content are interned before storing them in a new text node.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-transform 1.12.5</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-transform/v/1.12.5"/>
+      <id>https://www.npmjs.com/package/prosemirror-transform/v/1.12.5</id>
+      <updated>2026-11-04T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Make sure <code>ReplaceAroundStep</code>s are dropped when mapped through another change that deletes their gap range.</p>
+<p>Fix a crash in replace step fitting when an open slice is partially fitted.</p>
+<p>Fix a crash in replace fitting that could occur when inserting nodes open at both ends.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-changeset 2.4.6</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-changeset/v/2.4.6"/>
+      <id>https://www.npmjs.com/package/prosemirror-changeset/v/2.4.6</id>
+      <updated>2026-11-02T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix a crash introduced by 2.4.5 when diffing very large changes.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-view 1.42.9</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-view/v/1.42.9"/>
+      <id>https://www.npmjs.com/package/prosemirror-view/v/1.42.9</id>
+      <updated>2026-10-31T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Avoid a crash in the workaround for dropped backspace events on Chrome Android.</p>
+<p>Fix an issue where <code>handleKeyDown</code> could be called multiple time for a single backspace press.</p>
+<p>Fix an issue where the editor could dispatch Enter or Backspace keys during composition.</p>
+<p>Remove an obsolete kludge that could interfere with the selection on focus.</p>
+<p>Fix an issue that could cause a selection change right after focus to be overwritten by the old selection.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-schema-list 1.6.0</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-schema-list/v/1.6.0"/>
+      <id>https://www.npmjs.com/package/prosemirror-schema-list/v/1.6.0</id>
+      <updated>2026-10-30T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix a crash in <code>wrapInList</code> when lists may start with lists.</p>
+<h3>New features</h3>
+<p><code>splitListItem</code>, <code>splitListItemKeepMarks</code>, <code>liftListItem</code>, and <code>sinkListItem</code> now accept an array of node types as <code>itemType</code>, so that they work in lists that mix several kinds of list items.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-changeset 2.4.5</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-changeset/v/2.4.5"/>
+      <id>https://www.npmjs.com/package/prosemirror-changeset/v/2.4.5</id>
+      <updated>2026-10-30T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Run a simple scan for identical prefix/suffix before refusing to diff very large changes.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-view 1.42.8</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-view/v/1.42.8"/>
+      <id>https://www.npmjs.com/package/prosemirror-view/v/1.42.8</id>
+      <updated>2026-10-24T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix a regression since 1.42.6 that causes widgets that render as non-element nodes to no longer be wrapped, and document fragment widgets to be entirely dropped.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-transform 1.12.4</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-transform/v/1.12.4"/>
+      <id>https://www.npmjs.com/package/prosemirror-transform/v/1.12.4</id>
+      <updated>2026-10-22T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix broken deserialization of mark set steps.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-transform 1.12.3</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-transform/v/1.12.3"/>
+      <id>https://www.npmjs.com/package/prosemirror-transform/v/1.12.3</id>
+      <updated>2026-10-22T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix an issue that could make inverting a mapped <code>AddMarkStep</code> or <code>RemoveMarkStep</code> sometimes produce an inverse that didn't actually cancel out with the step itself.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-view 1.42.7</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-view/v/1.42.7"/>
+      <id>https://www.npmjs.com/package/prosemirror-view/v/1.42.7</id>
+      <updated>2026-10-22T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Fix an issue where some kinds of changes inside inline nodes with content were inappropriately treated as backspace events.</p>
+<p>Fix some selection issues in a shadow root on Safari by working around the relevant browser bugs.</p>
+<p>Improve cursor motion across non-text in blocks that don't have the same text direction as the editor as a whole.</p>
+<p>Fix an issue where decoration sets with lots of node decorations inside a single parent would require quadratic time to update.</p>
+<p>Fix a regression in <code>posAtDOM</code> (and DOM selection reading) when the position is outside the nearest node's content DOM, but not directly in its outer element.</p>
+<p>Avoid a selection read in DOM flushing when the editor doesn't have focus.</p>
+]]></content>
+    </entry><entry>
+      <title>prosemirror-markdown 1.13.9</title>
+      <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-markdown/v/1.13.9"/>
+      <id>https://www.npmjs.com/package/prosemirror-markdown/v/1.13.9</id>
+      <updated>2026-10-22T00:00:00.000Z</updated>
+      <content type="html" xml:base="https://prosemirror.net/"><![CDATA[<h3>Bug fixes</h3>
+<p>Improve Markdown serializer performance.</p>
+]]></content>
+    </entry><entry>
       <title>prosemirror-history 1.5.1</title>
       <link rel="alternate" type="text/html" href="https://www.npmjs.com/package/prosemirror-history/v/1.5.1"/>
       <id>https://www.npmjs.com/package/prosemirror-history/v/1.5.1</id>

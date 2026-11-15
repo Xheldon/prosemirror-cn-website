@@ -3298,5 +3298,25 @@
   "When given, this is called when the view is updating itself. It will be given a mark (of the same type as the current one). When it returns true, the existing DOM is kept and reused (its content is still managed by ProseMirror); when it returns false, the mark view is rebuilt.": {
     "_translate": "当提供时，这将在视图更新自身时被调用。它将被提供一个标记（与当前标记类型相同）。当它返回 true 时，现有的 DOM 会被保留并重用（其内容仍由 ProseMirror 管理）；当它返回 false 时，标记视图将被重建。",
     "_note": ""
+  },
+  "Build an input rule that changes the type of a textblock when the matched text is typed into it. You'll usually want to start your regexp with ^ so that it is only matched at the start of a textblock. The optional getAttrs parameter can be used to compute the new node's attributes, and works the same as in the wrappingInputRule function.": {
+    "_translate": "构建一个输入规则，当在文本块中输入匹配文本时，更改该文本块的类型。通常，您希望正则表达式以 <code>^</code> 开头，以便仅在文本块开头进行匹配。可选的 <code>getAttrs</code> 参数可用于计算新节点的属性，其工作方式与 <code>wrappingInputRule</code> 函数中的相同。",
+    "_note": ""
+  },
+  "Build a command that splits a non-empty textblock at the top level of a list item by also splitting that list item. itemType may be an array, when there are multiple node types that act as list items. The new item gets the same type as the item that was split.": {
+    "_translate": "构建一个命令，在列表项的顶层按非空文本块进行拆分，同时拆分该列表项。当存在多个充当列表项的节点类型时，<code>itemType</code> 可以是一个数组。新项将获得与被拆分项相同的类型。",
+    "_note": ""
+  },
+  "Create a command to lift the list item around the selection up into a wrapping list. itemType may be an array of list item types.": {
+    "_translate": "创建一条命令，将选区周围的列表项提升并包裹到一个新的列表中。<code>itemType</code> 可以是列表项类型的数组。",
+    "_note": ""
+  },
+  "Create a command to sink the list item around the selection down into an inner list. itemType may be an array of list item types.": {
+    "_translate": "创建一个命令，将选区周围的列表项下沉到内部列表中。<code>itemType</code> 可以是列表项类型的数组。",
+    "_note": ""
+  },
+  "A function or type name used to validate values of this attribute. This will be used when initializing a node or mark with this attribute and when running Node.check. When a function, it should raise an exception if the value isn't of the expected type or shape. When a string, it should be a |-separated string of primitive types (\"number\", \"string\", \"boolean\", \"null\", and \"undefined\"), and the library will raise an error when the value is not one of those types.": {
+    "_translate": "用于验证此属性值的函数或类型名称。在初始化具有此属性的节点或标记时，以及在运行 <a href=\"#model.Node.check\"><code>Node.check</code></a> 时将使用它。如果是函数，当值的类型或形状不符合预期时，它应抛出异常。如果是字符串，它应是一个由 <code>|</code> 分隔的基本类型字符串（<code>\"number\"</code>、<code>\"string\"</code>、<code>\"boolean\"</code>、<code>\"null\"</code> 和 <code>\"undefined\"</code>），当值不属于这些类型之一时，库将抛出错误。",
+    "_note": ""
   }
 }

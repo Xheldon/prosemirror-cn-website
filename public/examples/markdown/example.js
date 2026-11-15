@@ -9185,7 +9185,7 @@
       @internal
       */
       atBlank() {
-          return /(^|\n)$/.test(this.out);
+          return !this.out || this.out[this.out.length - 1] == "\n";
       }
       /**
       Ensure the current content ends with a newline.
@@ -9221,7 +9221,7 @@
           for (let i = 0; i < lines.length; i++) {
               this.write();
               // Escape exclamation marks in front of links
-              if (!escape && lines[i][0] == "[" && /(^|[^\\])\!$/.test(this.out))
+              if (!escape && lines[i][0] == "[" && /(^|[^\\])\!$/.test(this.out.slice(-2)))
                   this.out = this.out.slice(0, this.out.length - 1) + "\\!";
               this.out += escape ? this.esc(lines[i], this.atBlockStart) : lines[i];
               if (i != lines.length - 1)

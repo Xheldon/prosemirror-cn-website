@@ -80,7 +80,61 @@
     padding-left: 10px;
     margin-left: 0;
   }
-</style><h2>Version Changelog</h2><h3><a href="../ref/#history">prosemirror-history</a> 1.5.1 (2026-09-29)</h3>
+</style><h2>Version Changelog</h2><h3><a href="../ref/#inputrules">prosemirror-inputrules</a> 1.6.0 (2026-11-13)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Use the state's stored marks when appropriate, when checking for code marks on the inserted text.">在检查插入文本的代码标记时，在适当情况下使用状态中存储的标记。</p>
+<h4>New features</h4>
+<p data-x-en="wrappingInputRule and textblockTypeInputRule now allow passing input rule options."><code>wrappingInputRule</code> 和 <code>textblockTypeInputRule</code> 现在允许传递输入规则选项。</p>
+<h3><a href="../ref/#example-setup">prosemirror-example-setup</a> 1.2.4 (2026-11-13)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Make block-level input rules not apply when a code mark is active.">当代码标记处于激活状态时，使块级输入规则不生效。</p>
+<h3><a href="../ref/#model">prosemirror-model</a> 1.25.13 (2026-11-08)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Work around a V8 memory leak issue by making sure substrings of text node content are interned before storing them in a new text node.">通过确保在将文本节点内容的子字符串存储到新文本节点之前对其进行驻留，来规避 V8 内存泄漏问题。</p>
+<h3><a href="../ref/#transform">prosemirror-transform</a> 1.12.5 (2026-11-04)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Make sure ReplaceAroundSteps are dropped when mapped through another change that deletes their gap range.">确保当通过另一个删除其间隙范围的变化进行映射时，<code>ReplaceAroundStep</code> 会被丢弃。</p>
+<p data-x-en="Fix a crash in replace step fitting when an open slice is partially fitted.">修复在开放切片部分拟合时替换步骤拟合中发生的崩溃。</p>
+<p data-x-en="Fix a crash in replace fitting that could occur when inserting nodes open at both ends.">修复在插入两端开放的节点时可能导致的替换拟合崩溃问题。</p>
+<h3><a href="../ref/#changeset">prosemirror-changeset</a> 2.4.6 (2026-11-02)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix a crash introduced by 2.4.5 when diffing very large changes.">修复 2.4.5 版本在比较非常大的更改时引入的崩溃问题。</p>
+<h3><a href="../ref/#view">prosemirror-view</a> 1.42.9 (2026-10-31)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Avoid a crash in the workaround for dropped backspace events on Chrome Android.">避免在 Chrome Android 上处理丢失的回退事件时，变通方案发生崩溃。</p>
+<p data-x-en="Fix an issue where handleKeyDown could be called multiple time for a single backspace press.">修复了一个问题，该问题导致在单次按下退格键时，<code>handleKeyDown</code> 可能被调用多次。</p>
+<p data-x-en="Fix an issue where the editor could dispatch Enter or Backspace keys during composition.">修复了编辑器在组合过程中可能触发 Enter 或 Backspace 键的问题。</p>
+<p data-x-en="Remove an obsolete kludge that could interfere with the selection on focus.">移除一个可能干扰焦点选择的过时临时解决方案。</p>
+<p data-x-en="Fix an issue that could cause a selection change right after focus to be overwritten by the old selection.">修复了一个可能导致焦点切换后立即发生的选区更改被旧选区覆盖的问题。</p>
+<h3><a href="../ref/#schema-list">prosemirror-schema-list</a> 1.6.0 (2026-10-30)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix a crash in wrapInList when lists may start with lists.">修复当列表可能以列表开头时 `<code>wrapInList</code>` 中的崩溃问题。</p>
+<h4>New features</h4>
+<p data-x-en="splitListItem, splitListItemKeepMarks, liftListItem, and sinkListItem now accept an array of node types as itemType, so that they work in lists that mix several kinds of list items."><code>splitListItem</code>、<code>splitListItemKeepMarks</code>、<code>liftListItem</code> 和 <code>sinkListItem</code> 现在接受节点类型数组作为 <code>itemType</code>，以便它们可以在混合多种列表项类型的列表中正常工作。</p>
+<h3><a href="../ref/#changeset">prosemirror-changeset</a> 2.4.5 (2026-10-30)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Run a simple scan for identical prefix/suffix before refusing to diff very large changes.">在拒绝对比非常大的更改之前，先运行一个简单的扫描以检查是否存在相同的前缀/后缀。</p>
+<h3><a href="../ref/#view">prosemirror-view</a> 1.42.8 (2026-10-24)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix a regression since 1.42.6 that causes widgets that render as non-element nodes to no longer be wrapped, and document fragment widgets to be entirely dropped.">修复自 1.42.6 版本以来导致渲染为非元素节点的组件不再被包裹，以及文档片段组件被完全丢弃的回归问题。</p>
+<h3><a href="../ref/#transform">prosemirror-transform</a> 1.12.4 (2026-10-22)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix broken deserialization of mark set steps.">修复标记集步骤的损坏反序列化问题。</p>
+<h3><a href="../ref/#transform">prosemirror-transform</a> 1.12.3 (2026-10-22)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix an issue that could make inverting a mapped AddMarkStep or RemoveMarkStep sometimes produce an inverse that didn't actually cancel out with the step itself.">修复了一个问题，该问题可能导致对映射的 <code>AddMarkStep</code> 或 <code>RemoveMarkStep</code> 进行反转时，有时生成的逆操作无法真正抵消原步骤。</p>
+<h3><a href="../ref/#view">prosemirror-view</a> 1.42.7 (2026-10-22)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Fix an issue where some kinds of changes inside inline nodes with content were inappropriately treated as backspace events.">修复了一个问题，该问题导致某些在包含内容的内联节点内部发生的更改被错误地视为退格事件。</p>
+<p data-x-en="Fix some selection issues in a shadow root on Safari by working around the relevant browser bugs.">通过规避相关浏览器错误，修复 Safari 中阴影根节点的一些选择问题。</p>
+<p data-x-en="Improve cursor motion across non-text in blocks that don't have the same text direction as the editor as a whole.">改进在文本方向与编辑器整体不同的代码块中，光标在非文本区域的移动体验。</p>
+<p data-x-en="Fix an issue where decoration sets with lots of node decorations inside a single parent would require quadratic time to update.">修复了一个问题：当单个父节点内包含大量节点装饰时，装饰集的更新需要二次时间。</p>
+<p data-x-en="Fix a regression in posAtDOM (and DOM selection reading) when the position is outside the nearest node's content DOM, but not directly in its outer element.">修复 `<code>posAtDOM</code>`（以及 DOM 选择读取）中的一个回归问题：当位置位于最近节点的内容 DOM 之外，但不在其外部元素中时。</p>
+<p data-x-en="Avoid a selection read in DOM flushing when the editor doesn't have focus.">当编辑器未获得焦点时，避免在 DOM 刷新过程中进行选择读取。</p>
+<h3><a href="../ref/#markdown">prosemirror-markdown</a> 1.13.9 (2026-10-22)</h3>
+<h4>Bug fixes</h4>
+<p data-x-en="Improve Markdown serializer performance.">提升 Markdown 序列化器的性能。</p>
+<h3><a href="../ref/#history">prosemirror-history</a> 1.5.1 (2026-09-29)</h3>
 <h4>Bug fixes</h4>
 <p data-x-en="Fix an issue that allowed remote changes to corrupt the undo history.">修复了一个允许远程更改破坏撤销历史的问题。</p>
 <h3><a href="../ref/#transform">prosemirror-transform</a> 1.12.2 (2026-09-25)</h3>

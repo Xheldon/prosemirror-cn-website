@@ -4857,14 +4857,19 @@
       for (let cur = dom, stop = false; cur && !stop;) {
           if (isElt(cur)) { // Element
               let bounding, top = cur == doc.body;
-              let scaleX = 1, scaleY = 1;
+              let scaleX = 1, scaleY = 1, xScroll = true, yScroll = true;
               if (top) {
                   bounding = windowRect(win);
               }
               else {
-                  if (/^(fixed|sticky)$/.test(getComputedStyle(cur).position))
+                  let style = getComputedStyle(cur);
+                  if (/^(fixed|sticky)$/.test(style.position))
                       stop = true;
-                  if (cur.scrollHeight <= cur.clientHeight && cur.scrollWidth <= cur.clientWidth) {
+                  if (cur.scrollHeight <= cur.clientHeight || !/auto|scroll/.test(style.overflowY))
+                      yScroll = false;
+                  if (cur.scrollWidth <= cur.clientWidth || !/auto|scroll/.test(style.overflowX))
+                      xScroll = false;
+                  if (!xScroll && !yScroll) {
                       cur = cur.assignedSlot || cur.parentNode;
                       continue;
                   }
@@ -4875,7 +4880,8 @@
                       top: rect.top, bottom: rect.top + cur.clientHeight * scaleY };
               }
               let moveX = 0, moveY = 0;
-              if (y == "nearest") {
+              if (!yScroll) ;
+              else if (y == "nearest") {
                   if (rect.top < bounding.top + yMargin) {
                       moveY = rect.top - (bounding.top + yMargin);
                       if (side > 0 && rect.bottom > bounding.bottom + moveY)
@@ -4894,7 +4900,8 @@
                           rect.bottom - boundingHeight + yMargin;
                   moveY = targetTop - bounding.top;
               }
-              if (x == "nearest") {
+              if (!xScroll) ;
+              else if (x == "nearest") {
                   if (rect.left < bounding.left + xMargin) {
                       moveX = rect.left - (bounding.left + xMargin);
                       if (side > 0 && rect.right > bounding.right + moveX)
@@ -4959,9 +4966,9 @@
               break;
           }
           else if (isElt(cur)) {
-              if (!y && cur.scrollHeight > cur.clientHeight)
+              if (!y && cur.scrollHeight > cur.clientHeight && /scroll|auto/.test(getComputedStyle(cur).overflowY))
                   y = cur;
-              if (getX && !x && cur.scrollWidth > cur.clientWidth)
+              if (getX && !x && cur.scrollWidth > cur.clientWidth && /scroll|auto/.test(getComputedStyle(cur).overflowX))
                   x = cur;
               cur = cur.assignedSlot || cur.parentNode;
           }
@@ -5646,7 +5653,6 @@
           if (type == 2 /* T.R */ || type == 4 /* T.AL */)
               return RTL;
       }
-      return LTR;
   }
 
   const clickAddsSelectionRange = /*@__PURE__*/Facet.define();
@@ -5872,8 +5878,6 @@
               let level = result;
               for (let i = active.length - 1; i >= 0; i--, open--) {
                   let direction = active[i].spec.bidiIsolate, update;
-                  if (direction == null)
-                      direction = autoDirection(line.text, from, to);
                   if (open > 0 && level.length &&
                       (update = level[level.length - 1]).to == from && update.direction == direction) {
                       update.to = to;
@@ -5887,7 +5891,28 @@
               }
           }
       });
-      return result;
+      return resolveIsolates(line.text, result);
+  }
+  function resolveIsolates(text, isolates) {
+      for (let i of isolates) {
+          if (i.direction == null) {
+              for (let pos = i.from, j = 0; pos < i.to; j++) {
+                  let nextInner = j < i.inner.length ? i.inner[j] : null;
+                  let dir = autoDirection(text, pos, nextInner ? nextInner.from : i.to);
+                  if (dir) {
+                      i.direction = dir;
+                      break;
+                  }
+                  if (!nextInner)
+                      break;
+                  pos = nextInner.to;
+              }
+              if (i.direction == null)
+                  i.direction = Direction.LTR;
+          }
+          resolveIsolates(text, i.inner);
+      }
+      return isolates;
   }
   const scrollMargins = /*@__PURE__*/Facet.define();
   function getScrollMargins(view) {
@@ -8004,12 +8029,12 @@
       if (coords) {
           let editorRect = view.dom.getBoundingClientRect();
           let direction = view.textDirectionAt(block.from);
-          let pos = view.posAtCoords({ x: forward == (direction == Direction.LTR) ? editorRect.right - 1 : editorRect.left + 1,
+          let pos = view.posAndSideAtCoords({ x: forward == (direction == Direction.LTR) ? editorRect.right - 1 : editorRect.left + 1,
               y: (coords.top + coords.bottom) / 2 });
-          if (pos != null)
-              return EditorSelection.cursor(pos, forward ? -1 : 1);
+          if (pos)
+              return EditorSelection.cursor(pos.pos, pos.assoc);
       }
-      return EditorSelection.cursor(forward ? block.to : block.from, forward ? -1 : 1);
+      return EditorSelection.cursor(forward ? block.to : block.from, forward ? 1 : -1);
   }
   function moveByChar(view, start, forward, by) {
       let line = view.state.doc.lineAt(start.head), spans = view.bidiSpans(line);
@@ -10617,7 +10642,7 @@
       updateScaler() {
           let scaler = this.scaler;
           this.scaler = this.heightMap.height <= 7000000 /* VP.MaxDOMHeight */ ? IdScaler :
-              new BigScaler(this.heightOracle, this.heightMap, this.viewports);
+              BigScaler.get(this.heightOracle, this.heightMap, this.viewports);
           return scaler.eq(this.scaler) ? 0 : 2 /* UpdateFlag.Height */;
       }
       updateViewportLines() {
@@ -10993,7 +11018,7 @@
               : (this.scrollParent ? this.scrollParent.getBoundingClientRect().top : 0) - this.view.contentDOM.getBoundingClientRect().top;
       }
       scrollAnchorAt(scrollOffset) {
-          let block = this.lineBlockAtHeight(scrollOffset + 8);
+          let block = this.lineBlockAtHeight(scrollOffset + 12 - this.paddingTop);
           return block.from >= this.viewport.from || this.viewportLines[0].top - scrollOffset > 200 ? block : this.viewportLines[0];
       }
       elementAtHeight(height) {
@@ -11079,20 +11104,27 @@
   // regions outside the viewports so that the total height is
   // VP.MaxDOMHeight.
   class BigScaler {
-      constructor(oracle, heightMap, viewports) {
+      constructor(scale, viewports) {
+          this.scale = scale;
+          this.viewports = viewports;
+      }
+      static get(oracle, heightMap, viewports) {
           let vpHeight = 0, base = 0, domBase = 0;
-          this.viewports = viewports.map(({ from, to }) => {
+          let vps = viewports.map(({ from, to }) => {
               let top = heightMap.lineAt(from, QueryType.ByPos, oracle, 0, 0).top;
               let bottom = heightMap.lineAt(to, QueryType.ByPos, oracle, 0, 0).bottom;
               vpHeight += bottom - top;
               return { from, to, top, bottom, domTop: 0, domBottom: 0 };
           });
-          this.scale = (7000000 /* VP.MaxDOMHeight */ - vpHeight) / (heightMap.height - vpHeight);
-          for (let obj of this.viewports) {
-              obj.domTop = domBase + (obj.top - base) * this.scale;
+          if (heightMap.height - vpHeight < 10)
+              return IdScaler;
+          let scale = (7000000 /* VP.MaxDOMHeight */ - vpHeight) / (heightMap.height - vpHeight);
+          for (let obj of vps) {
+              obj.domTop = domBase + (obj.top - base) * scale;
               domBase = obj.domBottom = obj.domTop + (obj.bottom - obj.top);
               base = obj.bottom;
           }
+          return new BigScaler(scale, vps);
       }
       toDOM(n) {
           for (let i = 0, base = 0, domBase = 0;; i++) {
@@ -11547,7 +11579,7 @@
       }
       onScroll(e) {
           if (this.intersecting)
-              this.flush(false);
+              this.flush(this.pendingRecords().length > 0);
           if (this.editContext)
               this.view.requestMeasure(this.editContext.measureReq);
           this.onScrollChanged(e);
@@ -15330,13 +15362,16 @@
               cursor.next();
               let localChildren = [], localPositions = [];
               let localInRepeat = id >= minRepeatType ? id : -1;
-              let lastGroup = 0, lastEnd = end;
+              let lastGroup = 0, lastEnd = end, groupLookAhead = lookAheadAtStart;
               while (cursor.pos > endPos) {
                   if (localInRepeat >= 0 && cursor.id == localInRepeat && cursor.size >= 0) {
                       if (cursor.end <= lastEnd - maxBufferLength) {
-                          makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, lookAheadAtStart, contextAtStart);
+                          makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, groupLookAhead, contextAtStart);
                           lastGroup = localChildren.length;
                           lastEnd = cursor.end;
+                          // The buffer is read backwards, so the current look-ahead is
+                          // the one recorded after the next group's end.
+                          groupLookAhead = lookAhead;
                       }
                       cursor.next();
                   }
@@ -15344,11 +15379,21 @@
                       takeFlatNode(start, endPos, localChildren, localPositions);
                   }
                   else {
+                      // If the next entry is a reused node matching the local
+                      // repeat, flush a repeat leaf and move lastGroup past it
+                      if (localInRepeat >= 0 && cursor.size == -1 /* SpecialRecord.Reuse */ &&
+                          reused[cursor.id].type == nodeSet.types[localInRepeat]) {
+                          if (lastGroup < localChildren.length)
+                              makeRepeatLeaf(localChildren, localPositions, start, lastGroup, cursor.end, lastEnd, localInRepeat, groupLookAhead, contextAtStart);
+                          lastGroup = localChildren.length + 1;
+                          lastEnd = cursor.start;
+                          groupLookAhead = lookAhead;
+                      }
                       takeNode(start, endPos, localChildren, localPositions, localInRepeat, depth + 1);
                   }
               }
               if (localInRepeat >= 0 && lastGroup > 0 && lastGroup < localChildren.length)
-                  makeRepeatLeaf(localChildren, localPositions, start, lastGroup, start, lastEnd, localInRepeat, lookAheadAtStart, contextAtStart);
+                  makeRepeatLeaf(localChildren, localPositions, start, lastGroup, start, lastEnd, localInRepeat, groupLookAhead, contextAtStart);
               localChildren.reverse();
               localPositions.reverse();
               if (localInRepeat > -1 && lastGroup > 0) {
@@ -15401,7 +15446,7 @@
                   if (!lastI && last.type == type && last.length == length)
                       return last;
                   if (lookAheadProp = last.prop(NodeProp.lookAhead))
-                      lookAhead = positions[lastI] + last.length + lookAheadProp;
+                      lookAhead = positions[lastI] + last.length + lookAheadProp - length;
               }
               return makeTree(type, children, positions, length, lookAhead, contextHash);
           };
@@ -16880,6 +16925,8 @@
                   this.nextFragment();
                   return null;
               }
+              if (pos < this.safeFrom)
+                  return null;
               let top = this.trees[last], index = this.index[last];
               if (index == top.children.length) {
                   this.trees.pop();
@@ -16905,9 +16952,6 @@
                           }
                           if (start == pos)
                               return next;
-                      }
-                      else if (start == pos) {
-                          return null;
                       }
                   }
                   this.index[last]++;

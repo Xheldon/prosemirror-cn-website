@@ -174,5 +174,9 @@
   "ProseMirror is being developed on Forgejo. Contributions are welcome.": {
     "_translate": "ProseMirror 正在 <a href=\"https://code.haverbeke.berlin/prosemirror/\">Forgejo</a> 上开发。欢迎 <a href=\"https://code.haverbeke.berlin/prosemirror/prosemirror/src/branch/main/CONTRIBUTING.md\">贡献</a>。",
     "_note": ""
+  },
+  "The library works on post-2020 versions of Firefox, Chrome, Safari, and Edge.": {
+    "_translate": "该库适用于 2020 年之后的 Firefox、Chrome、Safari 和 Edge 版本。",
+    "_note": ""
   }
 }
