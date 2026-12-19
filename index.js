@@ -77,13 +77,15 @@ Promise.all(
         const script2 = document.createElement('script');
         script2.innerHTML = `window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-KQYXRE0B3X')`;
         head.appendChild(script2);
-        // Note: 谷歌广告
-        const script3 = document.createElement('script');
-        script3.async = true;
-        script3.crossorigin = 'anonymous';
-        script3.src =
-          'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5486286026923411';
-        head.appendChild(script3);
+        // Note: 谷歌广告（主站 xheldon.com AdSense 提审期间暂不挂载，过审后恢复填入 ca-pub-5486286026923411）
+        const ADSENSE_CLIENT = '';
+        if (ADSENSE_CLIENT) {
+          const script3 = document.createElement('script');
+          script3.async = true;
+          script3.crossorigin = 'anonymous';
+          script3.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+          head.appendChild(script3);
+        }
       }
 
       // Note: 修改 nav 部分，增加译者博客地址
