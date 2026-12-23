@@ -13,6 +13,15 @@ const ROBOTS_TXT = `User-agent: *
 Allow: /
 
 Sitemap: ${SITEMAP_URL}
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
 `;
 
 // Note: 与线上最终地址一致：目录页带尾斜杠，backers.html 被 Pages 308 到 /backers。
